@@ -209,7 +209,7 @@ def _is_drift_report(data: bytes) -> bool:
         return False
     try:
         parsed = json.loads(data)
-    except (ValueError, UnicodeDecodeError):
+    except (ValueError, UnicodeDecodeError, RecursionError):
         return False
     if not isinstance(parsed, dict):
         return False

@@ -265,3 +265,10 @@ def test_excluded_baseline_path_ignores_malformed_and_outside_paths(
     assert history.present_now(["load_settings"]) == set()
     # Even lines_now with context=0 and limit=1 must skip the excluded path.
     assert history.lines_now(["load_settings"], context=0, limit=1) == []
+
+
+def test_deeply_nested_json_is_not_a_report() -> None:
+    from glowfin.drift.history import _is_drift_report
+
+    data = b'{"findings": ' + b"[" * 100_000
+    assert _is_drift_report(data) is False
